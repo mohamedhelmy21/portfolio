@@ -1,5 +1,7 @@
 import { Fragment } from 'preact';
 import { Panel } from './Panel.jsx';
+import { Card } from './Card.jsx';
+import { CH } from './content.js';
 
 // Everything on the page except the panel. `v` comes from Site.values().
 export const View = ({ v }) => (
@@ -372,46 +374,14 @@ export const View = ({ v }) => (
 
     {v.inStory && (
       <>
-        <section
-          class="card"
-          aria-live="polite"
-          style="position: absolute; left: 48px; top: 16%; width: 380px; box-sizing: border-box; padding: 22px 24px 24px; background: #ffffff; box-shadow: 6px 6px 0 #12183a"
-        >
-          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
-            <h2 class="title" style="margin: 0; font-family: 'Handjet Variable', monospace; font-weight: 600; font-size: 50px; line-height: 0.95">
-              {v.ch.title}
-            </h2>
-            <span
-              lang="ar"
-              dir="rtl"
-              style="font-family: 'Handjet Variable', monospace; font-weight: 500; font-size: 30px; color: #3d4aa3; white-space: nowrap"
-            >
-              {v.ch.ar}
-            </span>
-          </div>
-          <p style="margin: 12px 0 0; font-size: 17px; line-height: 1.45; font-weight: 600">{v.ch.lead}</p>
-          <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.5">{v.ch.text}</p>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px">
-            <button
-              class="b2"
-              onClick={v.act}
-              style="min-height: 46px; padding: 0 18px; border: 0; background: #12183a; color: #ffffff; font-size: 16px; font-weight: 500"
-            >
-              {v.ch.action}
-            </button>
-            {v.hasMore && (
-              <>
-                <button
-                  class="b3"
-                  onClick={v.readMore}
-                  style="min-height: 46px; margin: 0; padding: 0 16px; border: 2px solid #12183a; background: #ffffff; color: #12183a; font-size: 16px; font-weight: 500"
-                >
-                  Read more
-                </button>
-              </>
-            )}
-          </div>
-        </section>
+        <div class={v.tight ? 'tight' : ''}>
+          <Card c={v.ch} v={v} />
+        </div>
+        <div ref={v.rulerRef} class="ruler" aria-hidden="true" inert>
+          {CH.slice(1).map((c) => (
+            <Card key={c.title} c={c} />
+          ))}
+        </div>
       </>
     )}
 

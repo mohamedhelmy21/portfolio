@@ -14,6 +14,9 @@ import university from './assets/university.webp';
 
 // Order matters: CH[..].sheet in content.js points into this list
 const SHEETS = [highSchool, seniorYear, graduation, service, siemens, today, university];
+// On a phone: the ground's height in CSS pixels, and his height in drawn pixels
+const FEET = 96;
+const HEAD = 122;
 // Free key from web3forms.com. It is meant to be public. Without it, the form opens the visitor's email app.
 const MAIL_KEY = import.meta.env.VITE_WEB3FORMS_KEY || '';
 
@@ -46,6 +49,10 @@ export class Site extends Component {
     };
     this.sceneRef = (el) => {
       this.cv = el;
+    };
+    this.rulerRef = (el) => {
+      this.ruler = el;
+      this.fitKey = '';
     };
     this.faceRef = (el) => {
       this.fc = el;
@@ -1722,6 +1729,26 @@ export class Site extends Component {
     this.hero();
     this.front();
   }
+  // How big to draw the story on a phone, so that even the tallest card ends above his head: full size (2) if there is
+  // room, a little smaller if not, and then with the cards' text cut to one line. Measured again when the screen changes.
+  fitPhone(w, h) {
+    const key = w + 'x' + h + (document.fonts.status === 'loaded');
+    if (this.fitKey === key || !this.ruler) return this.phone || 2;
+    this.fitKey = key;
+    const end = (tight) => {
+      this.ruler.classList.toggle('tight', tight);
+      return Math.max(...[...this.ruler.children].map((el) => el.offsetTop + el.offsetHeight));
+    };
+    // whole screen pixels per drawn pixel keep the art even
+    const dpr = Math.max(2, window.devicePixelRatio || 1),
+      sizes = [];
+    for (let k = Math.floor(2 * dpr); k / dpr >= 1; k--) sizes.push(k / dpr);
+    const fits = (bottom, least) => sizes.find((s) => s >= least && h - FEET - HEAD * s >= bottom + 8);
+    const whole = fits(end(false), 1.5);
+    this.phone = whole || fits(end(true), 1) || sizes[sizes.length - 1];
+    if (this.state.tight !== !whole) this.setState({ tight: !whole });
+    return this.phone;
+  }
   draw() {
     const cv = this.cv;
     if (!cv) return;
@@ -1729,7 +1756,7 @@ export class Site extends Component {
       chh = cv.clientHeight;
     if (!cw || !chh) return;
     const small = cw <= 760,
-      s = small ? 2 : Math.max(2, Math.min(6, Math.round(chh / 270)));
+      s = small ? this.fitPhone(cw, chh) : Math.max(2, Math.min(6, Math.round(chh / 270)));
     const vw = Math.ceil(cw / s),
       vh = Math.ceil(chh / s);
     if (cv.width !== vw || cv.height !== vh) {
@@ -1741,7 +1768,7 @@ export class Site extends Component {
     this.s = s;
     this.vw = vw;
     this.vh = vh;
-    this.G = vh - (small ? 48 : Math.max(34, Math.ceil(100 / s)));
+    this.G = vh - (small ? Math.round(FEET / s) : Math.max(34, Math.ceil(100 / s)));
     this.cam = Math.round(this.x - vw * (small ? 0.26 : 0.48));
     this.scene();
     this.bits.forEach((b) => this.W(b.x, b.y, b.s, b.s, b.c));
@@ -2417,7 +2444,10 @@ export class Site extends Component {
       face: this.faceRef,
       closeRef: this.closeRef,
       inStory: !st.map && st.ch > 0,
-      hasMore: !!c.more,
+      tight: st.tight,
+      open: st.open === st.ch,
+      toggle: () => this.setState({ open: st.open === st.ch ? 0 : st.ch }),
+      rulerRef: this.rulerRef,
       readMore: open('case', { proj: c.more }),
       uniWork: UNI,
       ch: c,
