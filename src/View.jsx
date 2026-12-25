@@ -258,6 +258,13 @@ export const View = ({ v }) => (
             >
               See my CV
             </button>
+            <button
+              class="b2"
+              onClick={v.openAzure}
+              style="min-height: 46px; box-sizing: border-box; padding: 0 16px; border: 2px solid #ffffff; background: transparent; color: #ffffff; font-size: 16px; font-weight: 500"
+            >
+              Azure certified
+            </button>
           </div>
         </div>
         <div class="cards" style="display: flex; flex-direction: column; gap: 10px">

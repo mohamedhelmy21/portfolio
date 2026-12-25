@@ -156,6 +156,19 @@ export const Panel = ({ v }) => (
             </Fragment>
           ))}
         </div>
+        <h3 style="margin: 22px 0 10px; font-family: 'Handjet Variable', monospace; font-weight: 600; font-size: 28px; line-height: 1.1">
+          Certification
+        </h3>
+        <button
+          class="b3"
+          onClick={v.openAzure}
+          style="width: 100%; text-align: left; padding: 14px 18px; border: 2px solid #12183a; background: #ffffff; color: #12183a"
+        >
+          <span style="display: block; font-size: 16px; line-height: 1.4; font-weight: 600">
+            Microsoft Certified: Azure Administrator Associate <span style="white-space: nowrap">(AZ-104)</span>
+          </span>
+          <span style="display: block; margin-top: 4px; font-size: 15px; line-height: 1.45">May 2025</span>
+        </button>
         <h3 style="margin: 22px 0 4px; font-family: 'Handjet Variable', monospace; font-weight: 600; font-size: 28px; line-height: 1.1">
           University projects
         </h3>

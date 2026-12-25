@@ -2453,6 +2453,7 @@ export class Site extends Component {
       ch: c,
       act,
       openCv: open('cv'),
+      openAzure: open('case', { proj: 'azure' }),
       openContact: open('contact', { sent: '' }),
       isContact: st.panel === 'contact',
       draft: this.draft,

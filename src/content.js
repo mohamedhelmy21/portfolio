@@ -198,6 +198,14 @@ export const PROJ = {
       },
     ],
   },
+  azure: {
+    name: 'Azure certification',
+    line: 'Microsoft Certified: Azure Administrator Associate (AZ-104)',
+    parts: [
+      { h: 'Earned', t: 'May 2025, during my PwC internship and in the same week as my finals.' },
+      { h: 'Credential ID', t: 'B1760E7CBC754EE3' },
+    ],
+  },
   service: {
     name: 'Military service',
     line: 'Nobody assigned me this. I offered.',

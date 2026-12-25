@@ -9,6 +9,7 @@ const CASES = {
   uni: 'university',
   senior: 'senior-year',
   service: 'military-service',
+  azure: 'azure-certification',
 };
 const PANELS = ['contact', 'cv', 'work', 'ask', 'quiz'];
 const slug = (s) => s.toLowerCase().replace(/ /g, '-');
