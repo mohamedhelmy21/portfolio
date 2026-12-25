@@ -203,7 +203,12 @@ export const PROJ = {
     line: 'Microsoft Certified: Azure Administrator Associate (AZ-104)',
     parts: [
       { h: 'Earned', t: 'May 2025, during my PwC internship and in the same week as my finals.' },
-      { h: 'Credential ID', t: 'B1760E7CBC754EE3' },
+      {
+        h: 'Credential ID',
+        t: 'B1760E7CBC754EE3',
+        url: 'https://learn.microsoft.com/api/credentials/share/en-us/MohamedHossam-7443/B1760E7CBC754EE3?sharingId=2A5E6AAB55BC0A68',
+        go: 'Verify on Microsoft Learn',
+      },
     ],
   },
   service: {
