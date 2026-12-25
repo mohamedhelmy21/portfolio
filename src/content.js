@@ -111,7 +111,7 @@ export const PROJ = {
       },
       {
         h: 'An AI assistant',
-        t: 'It answers in both languages from what the park knows. If one AI provider fails, two more stand behind it, and questions it can’t answer go to WhatsApp.',
+        t: 'It answers in both languages from what the park knows. Code checks its facts before you see them, and questions it can’t answer go to WhatsApp.',
         url: 'https://family-park-ai-assistant.familyparkdigitalservices.workers.dev/',
         go: 'Ask the assistant',
       },
