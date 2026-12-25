@@ -1,5 +1,5 @@
 import { Component } from 'preact';
-import { CH, PROJ, UNI, QA, EMAIL, NOTES } from './content.js';
+import { CH, PROJ, DEEP, UNI, QA, EMAIL, NOTES } from './content.js';
 import { SKY, F5, mix, mixH, rnd, hx } from './paint.js';
 import { readHash, writeHash } from './address.js';
 import { View } from './View.jsx';
@@ -42,7 +42,7 @@ export class Site extends Component {
     this.imgs = [];
     this.sheet = CH[i].sheet;
     this.salute = 0;
-    this.state = { map: i === 0, ch: i, panel: '', proj: 'siemens', pick: '', reply: 'Hey. Pick a question.', sent: '' };
+    this.state = { map: i === 0, ch: i, panel: '', proj: 'siemens', pick: '', reply: 'Hey. Pick a question.', sent: '', apps: false };
     this.draft = {};
     this.noteRef = (el) => {
       this.noteEl = el;
@@ -96,6 +96,8 @@ export class Site extends Component {
     window.addEventListener('popstate', this.onPop);
     if (window.location.hash) this.show(readHash());
     this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // the park's app list starts open only where the whole first screen still fits
+    if (window.innerWidth > 760 && window.innerHeight >= 830) this.setState({ apps: true });
     this.last = performance.now();
     const loop = (now) => {
       const dt = Math.min(0.05, (now - this.last) / 1000);
@@ -124,19 +126,20 @@ export class Site extends Component {
   // ---- the address bar, so Back closes a panel or leaves the story, and #contact or #siemens can be shared ----
   syncAddress(was) {
     if (this.goingBack) return;
-    const { map, ch, panel, proj } = this.state,
-      view = { map, ch, panel, proj },
-      depth = (s) => (s.map ? 0 : 1) + (s.panel ? 1 : 0);
+    // via: an app's page opened from the Family Park page, so Back returns there
+    const { map, ch, panel, proj, via } = this.state,
+      view = { map, ch, panel, proj, via: !!(panel && via) },
+      depth = (s) => (s.map ? 0 : 1) + (s.panel ? (s.via ? 2 : 1) : 0);
     const mine = (history.state && history.state.mine) || 0,
       d = was ? depth(view) - depth(was) : 0,
       url = location.pathname + location.search + writeHash(view);
     if (this.popped) {
       this.popped = false;
       history.replaceState({ view, mine }, '', url);
-    } else if (d > 0) history.pushState({ view, mine: mine + d }, '', url);
+    } else if (d > 0) history.pushState({ view, mine: mine + 1 }, '', url);
     else if (d < 0 && mine > 0) {
       this.goingBack = true;
-      history.back();
+      history.go(Math.max(d, -mine));
     } else history.replaceState({ view, mine }, '', url);
   }
   show(view) {
@@ -146,11 +149,11 @@ export class Site extends Component {
     this.popped = true;
     if (moved && !view.map) {
       this.enter(view.ch)();
-      this.setState({ panel: view.panel, proj: view.proj });
+      this.setState({ panel: view.panel, proj: view.proj, via: view.via });
     } else if (moved) {
       this.toMap();
-      this.setState({ panel: view.panel, proj: view.proj });
-    } else this.setState({ panel: view.panel, proj: view.proj });
+      this.setState({ panel: view.panel, proj: view.proj, via: view.via });
+    } else this.setState({ panel: view.panel, proj: view.proj, via: view.via });
   }
   toMap() {
     this.dir = 0;
@@ -2416,10 +2419,11 @@ export class Site extends Component {
       c = CH[st.ch],
       open = (panel, more) => () => {
         if (panel && !this.state.panel) this.opener = document.activeElement;
-        this.setState({ panel, ...more });
+        this.setState({ panel, via: false, ...more });
         requestAnimationFrame(() => {
           const a = this.closeEl && this.closeEl.closest('aside');
           if (a) a.scrollTop = 0;
+          if (a && !a.contains(document.activeElement)) this.closeEl.focus({ preventScroll: true });
         });
       };
     const stop = () => {
@@ -2433,12 +2437,20 @@ export class Site extends Component {
         1: open('quiz', { pick: '' }),
         2: open('case', { proj: 'uni' }),
         3: open('case', { proj: 'senior' }),
-        4: open('case', { proj: 'siemens' }),
+        4: open('deep', { proj: 'siemens' }),
         5: () => this.party(3900),
-        6: open('case', { proj: 'park' }),
-        7: open('case', { proj: 'trainer' }),
+        6: open('deep', { proj: 'park' }),
+        7: open('deep', { proj: 'trainer' }),
       }[st.ch] || (() => {});
-    const names = { cv: 'My CV', contact: 'Contact me', work: 'The work', ask: 'Ask me', quiz: 'Question one', case: PROJ[st.proj].name };
+    const names = {
+      cv: 'My CV',
+      contact: 'Contact me',
+      work: 'The work',
+      ask: 'Ask me',
+      quiz: 'Question one',
+      case: PROJ[st.proj]?.name,
+      deep: DEEP[st.proj]?.name,
+    };
     return {
       scene: this.sceneRef,
       face: this.faceRef,
@@ -2465,7 +2477,16 @@ export class Site extends Component {
       sendNote: NOTES[st.sent] || '',
       noteRef: this.noteRef,
       isCv: st.panel === 'cv',
-      panelW: st.panel === 'cv' ? 'min(860px, calc(100% - 96px))' : '440px',
+      isDeep: st.panel === 'deep',
+      deep: st.proj,
+      openAssistant: open('deep', { proj: 'assistant' }),
+      openMap: open('deep', { proj: 'map' }),
+      openGuest: open('deep', { proj: 'guest' }),
+      openWebsite: open('deep', { proj: 'website' }),
+      appsOpen: st.apps,
+      toggleApps: () => this.setState({ apps: !st.apps }),
+      openApp: (k) => open('deep', { proj: k, via: true }),
+      panelW: st.panel === 'cv' || st.panel === 'deep' ? 'min(860px, calc(100% - 96px))' : '440px',
       home: () => {
         if (!this.state.map) return this.toMap();
         this.setState({ panel: '' });
@@ -2500,11 +2521,11 @@ export class Site extends Component {
       mapShow: st.map ? 'flex' : 'none',
       walkShow: st.map ? 'none' : 'flex',
       topBg: st.map ? '#12183a' : 'transparent',
-      park: open('case', { proj: 'park' }),
-      siemens: open('case', { proj: 'siemens' }),
-      openSiemens: open('case', { proj: 'siemens' }),
-      openPark: open('case', { proj: 'park' }),
-      openTrainer: open('case', { proj: 'trainer' }),
+      park: open('deep', { proj: 'park' }),
+      siemens: open('deep', { proj: 'siemens' }),
+      openSiemens: open('deep', { proj: 'siemens' }),
+      openPark: open('deep', { proj: 'park' }),
+      openTrainer: open('deep', { proj: 'trainer' }),
       openWork: open('work'),
       openAsk: open('ask'),
       close: open(''),
@@ -2521,8 +2542,8 @@ export class Site extends Component {
       isAsk: st.panel === 'ask',
       isQuiz: st.panel === 'quiz',
       isCase: st.panel === 'case',
-      projects: ['siemens', 'park', 'trainer'].map((k) => ({ ...PROJ[k], open: open('case', { proj: k }) })),
-      project: {
+      projects: ['park', 'siemens', 'trainer'].map((k) => ({ ...DEEP[k], open: open('deep', { proj: k }) })),
+      project: PROJ[st.proj] && {
         ...PROJ[st.proj],
         parts: PROJ[st.proj].parts.map((q) =>
           q.t[0] === '[' ? { ...q, pad: '11px 13px', edge: '2px dashed #8d96cc', ink: '#3a4170' } : { ...q, pad: '0', edge: '0', ink: '#12183a' },

@@ -9,7 +9,7 @@ The road (short version, newest first) and the full story, in one page. Vite + P
 
 ## Where things are
 - `src/content.js`: all the story and project words, and the "Ask me" answers. The story text is approved wording. The short lines on the road's cards are in `src/View.jsx`.
-- `src/View.jsx`, `src/Panel.jsx`: the page and the side panel.
+- `src/View.jsx`, `src/Panel.jsx`, `src/Deep.jsx`: the page, the side panel, and the "How I built it" pages inside it (their words are `DEEP` in `src/content.js`).
 - `src/Site.jsx`: the behaviour and all the pixel drawing.
 - `src/Card.jsx`: a chapter card in the full story. Its Arabic names are drawn shapes from `scripts/arabic.py`, because iPhones do not join the pixel font's Arabic letters.
 - `src/address.js`: shareable links, such as `#contact`, `#cv`, `#siemens`, `#story-graduation`.

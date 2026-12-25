@@ -248,7 +248,7 @@ export const View = ({ v }) => (
             Hi, I'm Mohamed.
           </h1>
           <p class="sub" style="margin: 14px 0 0; font-size: 18px; line-height: 1.5">
-            I'm an AI engineer. I may not know the answer yet, but I know how to get to it.
+            AI engineer. I build LLM agents, RAG pipelines and full-stack apps.
           </p>
           <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; pointer-events: auto">
             <button
@@ -268,6 +268,61 @@ export const View = ({ v }) => (
           </div>
         </div>
         <div class="cards" style="display: flex; flex-direction: column; gap: 10px">
+          <div class="pgroup" style="pointer-events: auto; background: #ffffff; box-shadow: 5px 5px 0 #12183a">
+            <div style="display: flex">
+              <button
+                class="b3 pcard"
+                onClick={v.openPark}
+                style="flex: 1; min-width: 0; box-sizing: border-box; display: flex; align-items: center; gap: 14px; padding: 8px 14px 8px 8px; text-align: left; border: 0; background: #ffffff; color: #12183a"
+              >
+                <svg class="ico" width="52" height="52" viewBox="0 0 18 18" aria-hidden="true" shape-rendering="crispEdges" style="flex: none">
+                  <path d="M0 0h18v18H0z" fill="#9fd3f0" />
+                  <path d="M0 12h18v6H0z" fill="#5fae5a" />
+                  <path d="M7 12h4v6H7z" fill="#f0dfb4" />
+                  <path d="M2 5h3v11H2zM13 5h3v11h-3z" fill="#2f7d4f" />
+                  <path d="M1 3h16v4H1z" fill="#12183a" />
+                  <path d="M3 4h2v2H3zM7 4h1v2H7zM10 4h1v2h-1zM13 4h2v2h-2z" fill="#ffd35c" />
+                  <path d="M2 1h1v2H2zM15 1h1v2h-1z" fill="#c23b22" />
+                </svg>
+                <span>
+                  <span style="display: block; font-family: 'Handjet Variable', monospace; font-weight: 600; font-size: 26px; line-height: 1.05">
+                    Family Park platform
+                  </span>
+                  <span class="pline" style="display: block; margin-top: 2px; font-size: 14px; line-height: 1.35">
+                    Sole engineer, 4 live apps, zero infrastructure cost
+                  </span>
+                </span>
+              </button>
+              <button
+                class="b3 ptog"
+                onClick={v.toggleApps}
+                aria-expanded={v.appsOpen ? 'true' : 'false'}
+                aria-controls="park-apps"
+                aria-label="The four park apps"
+              >
+                <svg width="20" height="12" viewBox="0 0 5 3" aria-hidden="true" shape-rendering="crispEdges">
+                  <path d="M0 0h1v1h1v1h1V1h1V0h1v1H4v1H3v1H2V2H1V1H0z" fill="#12183a" />
+                </svg>
+              </button>
+            </div>
+            <div id="park-apps" hidden={!v.appsOpen}>
+              {[
+                { h: 'AI assistant', t: 'facts checked by code', go: v.openAssistant },
+                { h: 'Park map', t: 'A* routing in the browser', go: v.openMap },
+                { h: 'Guest services', t: 'React and Supabase', go: v.openGuest },
+                { h: 'Park website', t: 'static Astro, 1.3 KB of JS', go: v.openWebsite },
+              ].map((a) => (
+                <button key={a.h} class="b3 psub" onClick={a.go}>
+                  <svg width="15" height="15" viewBox="0 0 5 5" aria-hidden="true" shape-rendering="crispEdges">
+                    <path d="M0 2h3V1h1v1h1v1H4v1H3V3H0zM2 0h1v1H2zM2 4h1v1H2z" fill="#3d4aa3" />
+                  </svg>
+                  <span>
+                    <b>{a.h}:</b> {a.t}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
           <button
             class="b3 pcard"
             onClick={v.openSiemens}
@@ -284,34 +339,10 @@ export const View = ({ v }) => (
             </svg>
             <span>
               <span style="display: block; font-family: 'Handjet Variable', monospace; font-weight: 600; font-size: 26px; line-height: 1.05">
-                Siemens agent
+                Siemens Teams agent
               </span>
               <span class="pline" style="display: block; margin-top: 2px; font-size: 14px; line-height: 1.35">
-                An AI agent for Teams
-              </span>
-            </span>
-          </button>
-          <button
-            class="b3 pcard"
-            onClick={v.openPark}
-            style="pointer-events: auto; display: flex; align-items: center; gap: 14px; padding: 8px 14px 8px 8px; text-align: left; border: 0; background: #ffffff; color: #12183a; box-shadow: 5px 5px 0 #12183a"
-          >
-            <svg class="ico" width="52" height="52" viewBox="0 0 18 18" aria-hidden="true" shape-rendering="crispEdges" style="flex: none">
-              <path d="M0 0h18v18H0z" fill="#151f50" />
-              <path
-                d="M7 2h4v1H7zM5 3h2v1H5zM11 3h2v1h-2zM4 4h1v2H4zM13 4h1v2h-1zM3 6h1v4H3zM14 6h1v4h-1zM4 10h1v2H4zM13 10h1v2h-1zM5 12h2v1H5zM11 12h2v1h-2zM7 13h4v1H7zM8 7h2v2H8zM7 9h1v3H7zM10 9h1v3h-1zM6 12h1v4H6zM11 12h1v4h-1z"
-                fill="#bff0ff"
-              />
-              <path d="M8 1h2v2H8zM8 13h2v2H8z" fill="#ffd35c" />
-              <path d="M2 7h2v2H2zM14 7h2v2h-2z" fill="#ff8f7a" />
-              <path d="M4 16h10v1H4z" fill="#7fc4ee" />
-            </svg>
-            <span>
-              <span style="display: block; font-family: 'Handjet Variable', monospace; font-weight: 600; font-size: 26px; line-height: 1.05">
-                Family Park
-              </span>
-              <span class="pline" style="display: block; margin-top: 2px; font-size: 14px; line-height: 1.35">
-                A digital guide to a 70+ acre park
+                LLM agent, FastAPI, Azure, solo MVP
               </span>
             </span>
           </button>
@@ -335,7 +366,7 @@ export const View = ({ v }) => (
                 AI Personal Trainer
               </span>
               <span class="pline" style="display: block; margin-top: 2px; font-size: 14px; line-height: 1.35">
-                My graduation project
+                Rules + RAG, 7/7 days on macro target
               </span>
             </span>
           </button>

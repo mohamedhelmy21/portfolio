@@ -1,10 +1,11 @@
 import { Fragment } from 'preact';
+import { Deep } from './Deep.jsx';
 import cvPage from './assets/cv-page.webp';
 
 // The panel on the right: contact, CV, work, one project, quiz, questions
 export const Panel = ({ v }) => (
   <aside
-    class="panel"
+    class={v.isDeep ? 'panel deep' : 'panel'}
     role="dialog"
     aria-label={v.panelName}
     style={`position: absolute; right: 48px; top: 88px; max-height: calc(100% - 200px); width: 440px; box-sizing: border-box; padding: 26px 28px 28px; overflow-y: auto; background: #ffffff; box-shadow: 6px 6px 0 #12183a; width: ${v.panelW}`}
@@ -139,7 +140,7 @@ export const Panel = ({ v }) => (
     )}
     {v.isWork && (
       <>
-        <p style="margin: 0 0 18px; font-size: 16px; line-height: 1.55">AI engineer. Three things I've built, without the walk.</p>
+        <p style="margin: 0 0 18px; font-size: 16px; line-height: 1.55">What I've built, without the walk.</p>
         <div style="display: flex; flex-direction: column; gap: 10px">
           {v.projects.map((p) => (
             <Fragment key={p.title || p.name || p.h || p.q || p.t}>
@@ -216,6 +217,7 @@ export const Panel = ({ v }) => (
       </>
     )}
 
+    {v.isDeep && <Deep v={v} />}
     {v.isCase && (
       <>
         <p style="margin: 0 0 16px; font-size: 17px; line-height: 1.55">{v.project.line}</p>
